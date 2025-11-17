@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Safe Torque — Gestión de Taller + Trazabilidad (EV Ready)</title>
+  <meta name="description" content="Safe Torque digitaliza tu taller mecánico: agenda, órdenes, inventario, ventas y certificación de torque con QR. Preparado para electromovilidad (EV), 100% web." />
+  <meta name="keywords" content="taller mecánico, software taller, electromecánica, torque, trazabilidad, EV, QR, agenda, inventario, facturación" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop offset='0' stop-color='%2300b894'/%3E%3Cstop offset='1' stop-color='%232dd4bf'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='12' cy='12' r='10' fill='%23f1f5f9' stroke='%230ea5a3'/%3E%3Cpath d='M6 12l3 3 9-9' fill='none' stroke='url(%23g)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Safe Torque — Gestión de Taller + Trazabilidad" />
+  <meta property="og:description" content="Agenda, OT, inventario, ventas y certificación de torque (EV Ready) con QR verificable." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/f8fafc/0ea5a3&text=Safe+Torque" />
+  <meta property="og:url" content="https://tu-dominio.com" />
+
+  <style>
+    :root{
+      /* Paleta clara profesional orientada a electromecánica */
+      --bg:#f8fafc;          /* slate-50 */
+      --panel:#ffffff;       /* white */
+      --panel2:#f1f5f9;      /* slate-100 */
+      --text:#0f172a;        /* slate-900 */
+      --muted:#475569;       /* slate-600 */
+      --brand:#0ea5a3;       /* teal-500 */
+      --brand-2:#2dd4bf;     /* teal/emerald mix para acentos */
+      --accent:#f59e0b;      /* amber-500 */
+      --ok:#16a34a;          /* green-600 */
+      --warn:#f59e0b;        /* amber-500 */
+      --bad:#ef4444;         /* red-500 */
+      --border:#e2e8f0;      /* slate-200 */
+      --chip:#eef2f7;
+      --radius:16px;
+      --shadow:0 18px 40px rgba(2,6,23,.08);
+      --ring:0 0 0 4px rgba(14,165,163,.18);
+      --sans: Inter, ui-sans-serif, system-ui,-apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:var(--sans); color:var(--text); background:
+        radial-gradient(1000px 400px at 10% -10%, color-mix(in oklab, var(--brand) 12%, transparent), transparent),
+        radial-gradient(900px 300px at 120% 0%, color-mix(in oklab, var(--accent) 8%, transparent), transparent),
+        var(--bg);
+      line-height:1.6; scroll-behavior:smooth;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1200px; margin:0 auto; padding:0 20px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid var(--border); background:linear-gradient(180deg, var(--panel), var(--panel2)); font-weight:800; cursor:pointer; box-shadow:var(--shadow)}
+    .btn:hover{box-shadow:var(--ring)}
+    .btn.primary{background:linear-gradient(180deg, color-mix(in oklab, var(--brand) 18%, var(--panel)), var(--panel2)); border-color:color-mix(in oklab, var(--brand) 30%, var(--border))}
+    .btn.ghost{background:transparent}
+    .tag{display:inline-flex; padding:6px 10px; border:1px solid var(--border); border-radius:999px; background:#ecfeff; color:#0e7490; font-weight:700; font-size:.85rem}
+    .nav{position:sticky; top:0; z-index:50; backdrop-filter: blur(8px); border-bottom:1px solid var(--border); background:color-mix(in oklab, var(--panel) 92%, transparent)}
+    .nav-wrap{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:900}
+    .logo{width:36px;height:36px; border-radius:10px; display:grid; place-items:center; background: radial-gradient(120% 100% at 80% 10%, var(--brand-2), var(--brand)); border:1px solid color-mix(in oklab, var(--brand) 32%, var(--border))}
+    .menu{display:flex; gap:10px; flex-wrap:wrap}
+    .menu a{padding:8px 12px; border-radius:10px; border:1px solid transparent}
+    .menu a:hover{border-color:var(--border); background:var(--panel2)}
+    .switch{display:flex; gap:10px; align-items:center; padding:8px 12px; border:1px solid var(--border); border-radius:999px; background:var(--panel2); color:var(--muted); font-weight:800; cursor:pointer}
+    .hero{display:grid; gap:18px; grid-template-columns:1.25fr .75fr; align-items:center; padding:40px 0}
+    .hero-card{background:linear-gradient(180deg, var(--panel), var(--panel2)); border:1px solid var(--border); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+    .kicker{color:var(--brand); letter-spacing:.16em; text-transform:uppercase; font-weight:900; font-size:.82rem}
+    h1{font-size:clamp(28px,5vw,48px); margin:.2rem 0 .6rem}
+    h2{font-size:clamp(22px,3.4vw,32px); margin:0 0 8px}
+    p.lead{font-size:1.1rem; color:var(--muted)}
+    .grid{display:grid; gap:16px}
+    .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media (max-width:960px){.hero{grid-template-columns:1fr}.g3,.g2{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg, var(--panel), var(--panel2)); border:1px solid var(--border); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow)}
+    .muted{color:var(--muted)}
+    .icon{width:22px;height:22px}
+    .list{display:grid; gap:10px}
+    .li{display:flex; gap:10px; align-items:flex-start}
+    .check{color:var(--brand); font-weight:900}
+    .section{padding:42px 0}
+    .center{text-align:center}
+    .kpis{display:grid; gap:12px; grid-template-columns:repeat(4,minmax(0,1fr))}
+    .kpi{border:1px solid var(--border); border-radius:14px; padding:16px; background:var(--panel)}
+    .kpi .n{font-size:1.9rem; margin-top:2px}
+    .price{display:flex; align-items:flex-end; gap:6px}
+    .price .n{font-size:2.2rem; font-weight:900}
+    .note{font-size:.9rem; color:var(--muted)}
+    .faq details{border:1px solid var(--border); border-radius:12px; padding:12px; background:var(--panel)}
+    .faq summary{cursor:pointer; font-weight:800}
+    .input, textarea, select{width:100%; padding:12px; border-radius:10px; border:1px solid var(--border); background:var(--panel); color:var(--text); outline:none}
+    .input:focus,textarea:focus,select:focus{box-shadow:var(--ring)}
+    .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .chip{display:inline-flex; padding:6px 10px; border:1px solid var(--border); border-radius:8px; background:var(--panel2); color:var(--muted); font-size:.86rem; font-weight:700}
+    .logos{display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:center}
+    .foot{padding:26px 0; border-top:1px solid var(--border); color:var(--muted); font-size:.95rem}
+    .floating-wsp{position:fixed; right:18px; bottom:18px; z-index:60}
+    .hidden{display:none !important}
+  </style>
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"SoftwareApplication",
+    "name":"Safe Torque",
+    "applicationCategory":"BusinessApplication",
+    "operatingSystem":"Web",
+    "offers":{"@type":"Offer","price":"29","priceCurrency":"USD"},
+    "description":"Software de gestión de taller con certificación de torque (QR) y preparación EV."
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none">
+            <path d="M6 12l3 3 9-9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        Safe Torque <span class="tag">EV Ready</span>
+      </div>
+      <nav class="menu">
+        <a href="#beneficios">Beneficios</a>
+        <a href="#modulos">Módulos</a>
+        <a href="#flujo">Cómo funciona</a>
+        <a href="#precios">Precios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <button id="themeBtn" class="switch" title="Tema"><span id="themeIcon">☀️</span><span id="themeText">Claro</span></button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="container hero">
+    <div class="hero-card">
+      <div class="kicker">Talleres · Electromecánica</div>
+      <h1>Gestiona tu taller y certifica torque con trazabilidad verificable (QR)</h1>
+      <p class="lead">Agenda, órdenes, stock, ventas y certificados listos para compartir. Preparado para <b>EV</b> y sin hardware adicional.</p>
+      <div class="row" style="margin:12px 0 2px">
+        <a class="btn primary" href="#precios">Probar ahora</a>
+        <a class="btn ghost" href="#demo">Ver demo</a>
+        <span class="chip">Sin tarjeta · Cancelas cuando quieras</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <span class="tag">+30% productividad</span>
+        <span class="tag">−40% tiempos muertos</span>
+        <span class="tag">Certificados con QR</span>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 6px">Clientes que confían</h2>
+        <p class="muted" style="margin:0 0 10px">PyMEs de servicio automotriz en LATAM.</p>
+        <div class="logos">
+          <span class="chip">TorquePlus</span>
+          <span class="chip">EV City Garage</span>
+          <span class="chip">FastFix</span>
+          <span class="chip">Ruta Sur</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2 style="margin:0 0 6px">Integraciones</h2>
+        <div class="row">
+          <span class="chip">WhatsApp</span>
+          <span class="chip">Supabase</span>
+          <span class="chip">Facturación electrónica*</span>
+          <span class="chip">Pasarela de pago</span>
+        </div>
+        <p class="note" style="margin-top:6px">*Disponibilidad sujeta a país.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section id="beneficios" class="section">
+    <div class="container grid g3">
+      <div class="card">
+        <div class="li"><span class="check">✔</span><div><h3>Panel unificado</h3><p class="muted">Agenda, OT, técnicos, clientes y vehículos en un solo lugar.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="li"><span class="check">✔</span><div><h3>Trazabilidad verificable</h3><p class="muted">Registro de torque y evidencia con certificado QR para tu cliente.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="li"><span class="check">✔</span><div><h3>Inventario inteligente</h3><p class="muted">Alertas de stock bajo, valorización y compras sugeridas.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="li"><span class="check">✔</span><div><h3>Ventas y documentos</h3><p class="muted">Cotiza, convierte a boleta/factura y cobra online.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="li"><span class="check">✔</span><div><h3>WhatsApp inbound</h3><p class="muted">Confirma citas, envía avances y recibe aprobaciones.</p></div></div>
+      </div>
+      <div class="card">
+        <div class="li"><span class="check">✔</span><div><h3>Reportes & KPI</h3><p class="muted">Utilización, aprobación, tiempos de ciclo y márgenes.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULOS CLAVE -->
+  <section id="modulos" class="section">
+    <div class="container">
+      <h2 class="center">Módulos incluidos</h2>
+      <p class="center muted" style="margin-top:6px">Para combustión, híbridos y eléctricos.</p>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card">
+          <h3>Agenda & Recepción</h3>
+          <ul class="list">
+            <li class="li"><span class="check">•</span> Calendario por bahía</li>
+            <li class="li"><span class="check">•</span> Check-in con fotos</li>
+            <li class="li"><span class="check">•</span> Consentimiento de trabajos</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Órdenes & Diagnóstico</h3>
+          <ul class="list">
+            <li class="li"><span class="check">•</span> Tareas, tiempos y repuestos</li>
+            <li class="li"><span class="check">•</span> Evidencia (fotos/videos)</li>
+            <li class="li"><span class="check">•</span> Aprobación por WhatsApp</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Certificación de torque</h3>
+          <ul class="list">
+            <li class="li"><span class="check">•</span> Catálogo OEM y tolerancias</li>
+            <li class="li"><span class="check">•</span> Alertas por desviación</li>
+            <li class="li"><span class="check">•</span> Certificado con QR</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section id="flujo" class="section">
+    <div class="container grid g3">
+      <div class="card">
+        <span class="tag">Paso 1</span>
+        <h3>Agenda & check-in</h3>
+        <p class="muted">El recepcionista registra vehículo y se crea la OT.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Paso 2</span>
+        <h3>Ejecución & auditoría</h3>
+        <p class="muted">El técnico registra torque y evidencia. Validación vs OEM y alertas.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Paso 3</span>
+        <h3>Entrega con QR</h3>
+        <p class="muted">Factura, certificado con QR y envío por WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO / VIDEO -->
+  <section id="demo" class="section">
+    <div class="container grid g2">
+      <div class="card">
+        <h2>Demo interactiva</h2>
+        <p class="muted">Explora el flujo de certificación de torque con tolerancias OEM.</p>
+        <div class="row" style="margin-top:10px">
+          <a class="btn primary" href="#" onclick="alert('Aquí enlazas tu demo/prototipo.');return false;">Abrir demo</a>
+          <a class="btn ghost" href="#precios">Ver planes</a>
+        </div>
+        <p class="note" style="margin-top:10px">Sin instalación. Corre en tu navegador.</p>
+      </div>
+      <div class="card">
+        <h2>Video 90s</h2>
+        <div style="aspect-ratio:16/9; border:1px dashed var(--border); border-radius:12px; display:grid; place-items:center; color:var(--muted)">Inserta YouTube o MP4 aquí</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KPIs -->
+  <section class="section">
+    <div class="container kpis">
+      <div class="kpi"><div class="muted">Órdenes/mes</div><div class="n">+450</div></div>
+      <div class="kpi"><div class="muted">Aprobación</div><div class="n">93%</div></div>
+      <div class="kpi"><div class="muted">Tiempo ciclo</div><div class="n">−28%</div></div>
+      <div class="kpi"><div class="muted">Recompras</div><div class="n">+22%</div></div>
+    </div>
+  </section>
+
+  <!-- PRECIOS -->
+  <section id="precios" class="section">
+    <div class="container">
+      <h2 class="center">Planes simples y transparentes</h2>
+      <p class="center muted">Cobra en moneda local. Cambia o cancela cuando quieras.</p>
+      <div class="center" style="margin:10px 0 18px">
+        <button class="switch" id="togglePrice"><span>Mensual</span><input id="chkY" type="checkbox" style="accent-color:var(--brand); margin:0 8px"><span>Anual <b style="color:var(--brand)">(−15%)</b></span></button>
+      </div>
+      <div class="grid g3">
+        <div class="card">
+          <h3>Starter</h3>
+          <div class="price"><span class="n" data-p="starter">$19</span><span>/mes</span></div>
+          <p class="note">1 sede · 2 usuarios</p>
+          <ul class="list" style="margin-top:10px">
+            <li class="li"><span class="check">•</span> Agenda & OT</li>
+            <li class="li"><span class="check">•</span> Inventario básico</li>
+            <li class="li"><span class="check">•</span> WhatsApp (notificaciones)</li>
+          </ul>
+          <a class="btn primary" href="#contacto" style="margin-top:10px">Comenzar</a>
+        </div>
+        <div class="card" style="outline:2px solid color-mix(in oklab, var(--brand) 30%, transparent)">
+          <div class="tag">Recomendado</div>
+          <h3>Pro</h3>
+          <div class="price"><span class="n" data-p="pro">$29</span><span>/mes</span></div>
+          <p class="note">2 sedes · 6 usuarios</p>
+          <ul class="list" style="margin-top:10px">
+            <li class="li"><span class="check">•</span> Todo Starter</li>
+            <li class="li"><span class="check">•</span> Trazabilidad de torque</li>
+            <li class="li"><span class="check">•</span> Certificado con QR</li>
+          </ul>
+          <a class="btn primary" href="#contacto" style="margin-top:10px">Probar Pro</a>
+        </div>
+        <div class="card">
+          <h3>Enterprise</h3>
+          <div class="price"><span class="n" data-p="ent">$59</span><span>/mes</span></div>
+          <p class="note">Multi-sede · roles avanzados</p>
+          <ul class="list" style="margin-top:10px">
+            <li class="li"><span class="check">•</span> Flujos a medida</li>
+            <li class="li"><span class="check">•</span> API & SSO</li>
+            <li class="li"><span class="check">•</span> SLA y soporte 24/7</li>
+          </ul>
+          <a class="btn primary" href="#contacto" style="margin-top:10px">Hablar con ventas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section">
+    <div class="container grid g3">
+      <div class="card"><p>“Migramos del papel a Safe Torque. El QR del torque nos dio respaldo frente a reclamos.”</p><p class="muted">— Carla, Jefa de Taller</p></div>
+      <div class="card"><p>“Aprobaciones por WhatsApp y control de inventario subieron nuestros márgenes.”</p><p class="muted">— Diego, Dueño</p></div>
+      <div class="card"><p>“Tolerancias OEM y menos retrabajos. Flujo claro para el técnico.”</p><p class="muted">— Fernanda, Técnica</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq">
+    <div class="container grid g2">
+      <details class="card"><summary>¿Necesito hardware especial?</summary><p class="muted">No. Auditamos los datos registrados por el técnico y validamos contra OEM.</p></details>
+      <details class="card"><summary>¿Puedo emitir documentos tributarios?</summary><p class="muted">Sí, vía integraciones según país. Consúltanos por tu región.</p></details>
+      <details class="card"><summary>¿Cómo funciona el certificado con QR?</summary><p class="muted">PDF con hash y verificación online. El cliente escanea y valida.</p></details>
+      <details class="card"><summary>¿Puedo migrar mis datos actuales?</summary><p class="muted">Sí. Importamos clientes, vehículos, productos y listas de precios.</p></details>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section">
+    <div class="container grid g2">
+      <div class="card">
+        <h2>Agenda una demo</h2>
+        <p class="muted">Cuéntanos de tu taller y te mostramos el flujo completo en 20 minutos.</p>
+        <form id="form" action="https://formspree.io/f/xyzzzz" method="POST" style="margin-top:10px">
+          <div class="grid g2">
+            <input class="input" name="nombre" placeholder="Nombre" required>
+            <input class="input" name="email" type="email" placeholder="Email" required>
+          </div>
+          <input class="input" name="whatsapp" placeholder="WhatsApp (opcional)">
+          <select class="input" name="plan">
+            <option value="pro">Pro</option>
+            <option value="starter">Starter</option>
+            <option value="enterprise">Enterprise</option>
+          </select>
+          <textarea class="input" name="mensaje" rows="4" placeholder="Cuéntanos tu caso"></textarea>
+          <div class="row" style="margin-top:10px">
+            <button class="btn primary" type="submit">Enviar</button>
+            <span id="formMsg" class="muted"></span>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>¿Prefieres WhatsApp?</h2>
+        <p class="muted">Escríbenos y coordinamos tu demo.</p>
+        <a class="btn primary" href="https://wa.me/56940859421?text=Hola%20Safe%20Torque%2C%20%C2%BFen%20qu%C3%A9%20podemos%20ayudarte%3F" target="_blank" rel="noopener">Abrir WhatsApp</a>
+        <p class="note" style="margin-top:8px">Atención: Lun–Vie, 9:00–18:00.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container foot">
+    <div class="row" style="justify-content:space-between">
+      <div>© <span id="y"></span> Safe Torque. Todos los derechos reservados.</div>
+      <div class="row">
+        <a href="#" class="muted">Términos</a>
+        <span class="muted">·</span>
+        <a href="#" class="muted">Privacidad</a>
+        <span class="muted">·</span>
+        <a href="#contacto" class="muted">Soporte</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp flotante -->
+  <a class="floating-wsp btn primary" href="https://wa.me/56940859421?text=Hola%20Safe%20Torque%2C%20%C2%BFen%20qu%C3%A9%20podemos%20ayudarte%3F" target="_blank" rel="noopener" aria-label="WhatsApp">💬 WhatsApp</a>
+
+  <script>
+    // Año footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Tema (permite cambiar claro/oscuro si más adelante quieres)
+    const root = document.documentElement;
+    const themeKey = 'safe_torque_theme';
+    const saved = localStorage.getItem(themeKey);
+    if(saved){ root.setAttribute('data-theme', saved); }
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+    function syncTheme(){
+      const t = root.getAttribute('data-theme') || 'light';
+      if(t==='light'){ themeIcon.textContent='☀️'; themeText.textContent='Claro'; }
+      else { themeIcon.textContent='🌙'; themeText.textContent='Oscuro'; }
+    }
+    syncTheme();
+    themeBtn.addEventListener('click', ()=>{
+      const t = (root.getAttribute('data-theme')||'light')==='light' ? 'dark':'light';
+      root.setAttribute('data-theme', t);
+      localStorage.setItem(themeKey, t);
+      syncTheme();
+    });
+
+    // Toggle precios Mensual / Anual (-15%)
+    const chk = document.getElementById('chkY');
+    const prices = {
+      starter:{m:19, y:Math.round(19*12*0.85)},
+      pro:{m:29, y:Math.round(29*12*0.85)},
+      ent:{m:59, y:Math.round(59*12*0.85)}
+    };
+    function refreshPrice(){
+      const yearly = chk.checked;
+      document.querySelector('[data-p="starter"]').textContent = yearly ? '$'+prices.starter.y : '$'+prices.starter.m;
+      document.querySelector('[data-p="pro"]').textContent     = yearly ? '$'+prices.pro.y     : '$'+prices.pro.m;
+      document.querySelector('[data-p="ent"]').textContent     = yearly ? '$'+prices.ent.y     : '$'+prices.ent.m;
+    }
+    chk.addEventListener('change', refreshPrice); refreshPrice();
+
+    // Form
+    const form = document.getElementById('form');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const data = new FormData(form);
+      formMsg.textContent = 'Enviando...';
+      try{
+        const r = await fetch(form.action, {method:'POST', body:data, headers:{'Accept':'application/json'}});
+        if(r.ok){ form.reset(); formMsg.textContent = '¡Gracias! Te contactaremos en breve.'; }
+        else{ formMsg.textContent = 'Ups, intenta nuevamente o escríbenos por WhatsApp.'; }
+      }catch{ formMsg.textContent = 'Sin conexión. Intenta más tarde.'; }
+    });
+  </script>
+</body>
+</html>
